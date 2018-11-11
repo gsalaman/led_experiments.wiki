@@ -107,6 +107,26 @@ If we access this as an array, we'd see that:
 
 Also remember that there's a difference between numbers represented as characters and actual integers.  For example the character '0' is actually the value 48.  That last 0 is *ACTUALLY* a zero, not the character 0.
 
+So now, let's do something with our string...let's convert the 'o's to '*'s.  First, using array notation:
+`int i;`  
+`for (i = 0; i < sizeof(mystr); i++)`  
+`{`  
+`  if (mystr[i] == 'o') mystr[i] = *;`  
+`}`  
+
+Next, using pointer notation:
+`char *ptr;`  
+`ptr = mystr;`  
+`while (ptr != NULL)`  
+`{`  
+`  if (*ptr == 'o') *ptr = '*';`  
+`  ptr++;`  
+`}`  
+
+Two notes in the pointer version above:
+* note if we just use mystr (no brackets), we get a pointer to the first element of the array.  
+
+* using ++ to increment a pointer increments it by the size of the thing it's pointing to.  In our example, it's a one byte character, but if it was an integer pointer, it'd increment by 2 bytes.
 
 ##  This is complicated.  Why use pointers?
 Pass by val/reference
