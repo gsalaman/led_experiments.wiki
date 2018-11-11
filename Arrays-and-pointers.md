@@ -66,7 +66,47 @@ array_size will be set to 10.
 
 # Pointers
 ## Pointer Declarations
-A pointer is an address of a specified previously defined type.  You use the * in the definition to indicate a given variable is a pointer.  For example:
+A pointer is an address of a specified previously defined type.  You use the * in the definition to indicate a given variable is a pointer.  For example:  
+`int *myptr;`  
+
+myptr is a pointer to an integer.
+Note that it hasn't been initialized yet...it's just "pointing" off into some random value.
+## Pointer Usage
+To initialize that pointer, we can use the & operator.  This tells the compiler to return the address of whatever it references.  Example:  
+`int foo=5;`  
+`int *myptr;`  
+
+`myptr = &foo;`  
+
+myptr will now be "pointing" at foo.  In order to use that value, we need to dereference the pointer using *.  Example:  
+`*myptr = 7;`  
+
+That line of code says "take whatever myptr was pointing at, and make it 7."  Meaning we just changed the value of foo without actually referencing it.
+###
+## String example...change "o" to "*"
+
+A string is simply an array of characters...but the last character is set as a NULL  Here's an example:
+
+char mystr[] = "Hello, world";
+
+If we access this as an array, we'd see that:
+
+`mystr[0] = 'H'`  
+`mystr[1] = 'e'`  
+`mystr[2] = 'l'`  
+`mystr[3] = 'l'`  
+`mystr[4] = 'o'`  
+`mystr[5] = ','`  
+`mystr[6] = ' '`  
+`mystr[7] = 'w'`  
+`mystr[8] = 'o'`  
+`mystr[9] = 'r'`  
+`mystr[10] = 'l'`  
+`mystr[11] = 'd'`  
+`mystr[12] = 0`  
+
+Also remember that there's a difference between numbers represented as characters and actual integers.  For example the character '0' is actually the value 48.  That last 0 is *ACTUALLY* a zero, not the character 0.
+
 
 ##  This is complicated.  Why use pointers?
 Pass by val/reference
