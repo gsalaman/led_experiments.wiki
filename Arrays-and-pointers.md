@@ -34,6 +34,18 @@ Note you don't need to specify a size if you are doing a set...the compiler will
 
 Here the complier sees that your array has 5 elements, and therefore will allocate an array of 5 things.
 
+To use the array, you also use the bracket notation.  The index is zero-based, meaning in our example above, `numbers[0]` is 1, `numbers[1]` is 2, and so on...`numbers[4]` is 5.  One common gotcha...if you try and access `numbers[5]`, your pointer falls off the edge of the array, and bad things happen.  Hangs, crashes, etc.  Same for any index *past* the size of our array.
+
+Here's a simple sum example, using the array above:  
+`int sum=0;`  
+`int i;`  
+
+`for (i=0; i < 5; i++)`  
+`{`  
+  `sum = sum + numbers[i];`  
+`}`  
+
+At the end here, sum should be 15 (1+2+3+4+5)
 
 
 
