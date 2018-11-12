@@ -8,6 +8,7 @@ fill_solid() is useful for hitting a whole block in your LED array.
 Most of the work is done by manipulating your led array.  Then call FastLED.show.
 ###
 Set specific colors using CRGB::[color] type.  Could use palletes here if you want a pretty blend.
+List:  [color enum](http://fastled.io/docs/3.1/group___pixeltypes.html)
 ###
 Jeff's expriementation array orientation:
 16 LEDs in the inner ring.  Indexing goes counter-clockwise.
